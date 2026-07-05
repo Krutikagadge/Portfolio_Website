@@ -5,17 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Krutika Gadge — Applied AI Engineer</title>
   <meta name="description" content="Portfolio of Krutika Gadge — Applied AI Engineer building AI agents, multi-agent systems, and RAG applications with Microsoft Copilot Studio and Azure." />
-  <meta name="theme-color" content="#0b0d12" />
+  <meta name="theme-color" id="themeColorMeta" content="#0b0d12" />
 
   <meta property="og:title" content="Krutika Gadge — Applied AI Engineer" />
   <meta property="og:description" content="AI agents, multi-agent systems, RAG, and enterprise automation." />
   <meta property="og:type" content="website" />
 
+  <script>
+    // Set theme before paint to avoid flash. Read user choice, fall back to OS preference.
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (stored === 'light' || (!stored && prefersLight)) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,15 +40,37 @@
         <span class="brand-name">Krutika Gadge</span>
       </a>
 
-      <button class="nav-toggle" id="navToggle" aria-controls="primaryNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-actions">
+        <button class="cmdk-trigger" id="cmdkTrigger" type="button" aria-label="Open command palette" title="Open command palette">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+          <span class="cmdk-trigger-text">Search</span>
+          <kbd id="cmdkShortcut">⌘K</kbd>
+        </button>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button class="nav-toggle" id="navToggle" aria-controls="primaryNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
 
       <nav class="primary-nav" id="primaryNav" aria-label="Primary">
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#experience">Experience</a></li>
+          <li><a href="#architecture">Architecture</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#education">Education</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -65,11 +100,19 @@
           </ul>
         </div>
 
-        <div class="hero-art reveal" aria-hidden="true">
-          <div class="orb orb-1"></div>
-          <div class="orb orb-2"></div>
-          <div class="orb orb-3"></div>
-          <div class="monogram">KG</div>
+        <div class="hero-art reveal">
+          <div class="orb orb-1" aria-hidden="true"></div>
+          <div class="orb orb-2" aria-hidden="true"></div>
+          <div class="orb orb-3" aria-hidden="true"></div>
+          <div class="terminal" aria-label="Animated terminal showing Krutika's recent work">
+            <div class="terminal-bar" aria-hidden="true">
+              <span class="t-dot t-dot-r"></span>
+              <span class="t-dot t-dot-y"></span>
+              <span class="t-dot t-dot-g"></span>
+              <span class="terminal-title">~/krutika — agents</span>
+            </div>
+            <div class="terminal-body" id="terminalBody" aria-live="off"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -111,7 +154,15 @@
         <h2 class="section-title reveal">My toolkit.</h2>
         <div class="skills-grid">
           <article class="skill-card reveal">
-            <h3>AI &amp; Machine Learning</h3>
+            <div class="skill-card-head">
+              <span class="skill-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.5 2A2.5 2.5 0 0 0 7 4.5v15A2.5 2.5 0 0 0 9.5 22h0a2.5 2.5 0 0 0 2.5-2.5v-15A2.5 2.5 0 0 0 9.5 2zM14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 2.5 2.5h0a2.5 2.5 0 0 0 2.5-2.5v-15A2.5 2.5 0 0 0 14.5 2z"/>
+                  <path d="M12 9h5M12 15h5M7 9H2M7 15H2"/>
+                </svg>
+              </span>
+              <h3>AI &amp; Machine Learning</h3>
+            </div>
             <ul class="chips">
               <li>AI Agents</li><li>Generative AI</li><li>LLM Applications</li>
               <li>Prompt Engineering</li><li>RAG</li><li>Vector Databases</li>
@@ -119,27 +170,59 @@
             </ul>
           </article>
           <article class="skill-card reveal">
-            <h3>Cloud &amp; Automation</h3>
+            <div class="skill-card-head">
+              <span class="skill-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8 6 6 0 0 0-11.6 1.7A4 4 0 0 0 6 19z"/>
+                </svg>
+              </span>
+              <h3>Cloud &amp; Automation</h3>
+            </div>
             <ul class="chips">
               <li>Microsoft Azure</li><li>Azure OpenAI</li><li>Copilot Studio</li>
               <li>Power Automate</li><li>Multi-Agent Systems</li>
             </ul>
           </article>
           <article class="skill-card reveal">
-            <h3>Programming &amp; Databases</h3>
+            <div class="skill-card-head">
+              <span class="skill-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>
+                </svg>
+              </span>
+              <h3>Programming &amp; Databases</h3>
+            </div>
             <ul class="chips">
               <li>Python</li><li>SQL</li><li>C</li><li>C++</li>
             </ul>
           </article>
           <article class="skill-card reveal">
-            <h3>Data &amp; Visualization</h3>
+            <div class="skill-card-head">
+              <span class="skill-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"/>
+                  <rect x="7" y="13" width="3" height="5"/>
+                  <rect x="12" y="9" width="3" height="9"/>
+                  <rect x="17" y="5" width="3" height="13"/>
+                </svg>
+              </span>
+              <h3>Data &amp; Visualization</h3>
+            </div>
             <ul class="chips">
               <li>Power BI</li><li>MS Excel</li><li>Pandas</li>
               <li>NumPy</li><li>Matplotlib</li><li>Seaborn</li>
             </ul>
           </article>
           <article class="skill-card reveal">
-            <h3>Development &amp; Platforms</h3>
+            <div class="skill-card-head">
+              <span class="skill-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"/>
+                  <line x1="12" y1="19" x2="20" y2="19"/>
+                </svg>
+              </span>
+              <h3>Development &amp; Platforms</h3>
+            </div>
             <ul class="chips">
               <li>Microsoft Teams</li><li>SharePoint</li><li>REST APIs</li>
               <li>GitHub</li><li>Linux</li><li>Windows</li><li>Agile</li>
@@ -175,12 +258,54 @@
       </div>
     </section>
 
+    <section class="section" id="architecture">
+      <div class="container">
+        <p class="section-eyebrow reveal">Architecture</p>
+        <h2 class="section-title reveal">Inside a multi-agent system.</h2>
+        <p class="section-lede reveal">A live look at the Zenith Bank agent mesh — a router-orchestrated network of specialist agents handling enterprise HR workflows. Hover (or tap) any agent to inspect what it does.</p>
+        <div class="agent-network reveal" id="agentNetwork" role="figure" aria-label="Multi-agent network diagram with a central router and eight specialist agents">
+          <!-- SVG injected by JS -->
+        </div>
+      </div>
+    </section>
+
     <section class="section section-alt" id="projects">
       <div class="container">
         <p class="section-eyebrow reveal">Projects</p>
         <h2 class="section-title reveal">Selected work.</h2>
         <div class="projects-grid">
           <article class="project-card reveal">
+            <div class="project-cover project-cover-zenith" aria-hidden="true">
+              <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <radialGradient id="zenithGlow" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.55"/>
+                    <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="#0b0d12" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="320" height="180" fill="#0d1117"/>
+                <rect width="320" height="180" fill="url(#zenithGlow)"/>
+                <g stroke="#6ee7b7" stroke-width="1" stroke-opacity="0.45" fill="none">
+                  <line x1="160" y1="90" x2="60" y2="40"/>
+                  <line x1="160" y1="90" x2="60" y2="140"/>
+                  <line x1="160" y1="90" x2="260" y2="40"/>
+                  <line x1="160" y1="90" x2="260" y2="140"/>
+                  <line x1="160" y1="90" x2="160" y2="20"/>
+                  <line x1="160" y1="90" x2="160" y2="160"/>
+                </g>
+                <g fill="#141821" stroke="#6ee7b7" stroke-width="1.5">
+                  <circle cx="60" cy="40" r="10"/>
+                  <circle cx="60" cy="140" r="10"/>
+                  <circle cx="260" cy="40" r="10"/>
+                  <circle cx="260" cy="140" r="10"/>
+                  <circle cx="160" cy="20" r="10"/>
+                  <circle cx="160" cy="160" r="10"/>
+                </g>
+                <circle cx="160" cy="90" r="20" fill="#6ee7b7" filter="drop-shadow(0 0 8px #6ee7b7)"/>
+                <text x="160" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#0b0d12">ROUTER</text>
+              </svg>
+            </div>
             <header>
               <h3>Zenith Bank — Enterprise AI Automation</h3>
               <p class="project-blurb">Multi-agent system with router-based orchestration for enterprise HR workflows.</p>
@@ -197,6 +322,41 @@
           </article>
 
           <article class="project-card reveal">
+            <div class="project-cover project-cover-biofarma" aria-hidden="true">
+              <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="biofarmaGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0d1117"/>
+                    <stop offset="100%" stop-color="#1a2235"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="180" fill="url(#biofarmaGrad)"/>
+                <g opacity="0.5">
+                  <circle cx="40" cy="40" r="1.5" fill="#6ee7b7"/>
+                  <circle cx="80" cy="20" r="1.5" fill="#38bdf8"/>
+                  <circle cx="280" cy="30" r="1.5" fill="#a78bfa"/>
+                  <circle cx="300" cy="120" r="1.5" fill="#6ee7b7"/>
+                  <circle cx="30" cy="150" r="1.5" fill="#38bdf8"/>
+                  <circle cx="250" cy="160" r="1.5" fill="#a78bfa"/>
+                </g>
+                <g transform="translate(70 50)">
+                  <rect x="0" y="0" width="120" height="55" rx="14" fill="#1f2937" stroke="#6ee7b7" stroke-width="1.5"/>
+                  <path d="M 30 55 L 35 68 L 42 55 Z" fill="#1f2937" stroke="#6ee7b7" stroke-width="1.5"/>
+                  <text x="60" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#c9d1d9">how can I help?</text>
+                </g>
+                <g transform="translate(150 95)">
+                  <rect x="0" y="0" width="120" height="55" rx="14" fill="#6ee7b7"/>
+                  <path d="M 80 55 L 78 68 L 90 55 Z" fill="#6ee7b7"/>
+                  <text x="60" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#0b0d12" font-weight="600">✓ evaluated</text>
+                </g>
+                <g transform="translate(240 28)" fill="#fde68a">
+                  <path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z"/>
+                </g>
+                <g transform="translate(35 100)" fill="#38bdf8" opacity="0.8">
+                  <path d="M0 -6 L1.5 -1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5 -1.5 Z"/>
+                </g>
+              </svg>
+            </div>
             <header>
               <h3>Biofarma AI Evaluation Framework</h3>
               <p class="project-blurb">Agentic chatbot testing system for hallucination and response-quality analysis.</p>
@@ -213,6 +373,51 @@
           </article>
 
           <article class="project-card reveal">
+            <div class="project-cover project-cover-fraudnet" aria-hidden="true">
+              <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <radialGradient id="fraudGlow" cx="70%" cy="40%" r="40%">
+                    <stop offset="0%" stop-color="#f87171" stop-opacity="0.5"/>
+                    <stop offset="100%" stop-color="#0b0d12" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="320" height="180" fill="#0d1117"/>
+                <rect width="320" height="180" fill="url(#fraudGlow)"/>
+                <g stroke="#2d3445" stroke-width="1" fill="none">
+                  <line x1="40" y1="50" x2="100" y2="80"/>
+                  <line x1="40" y1="50" x2="60" y2="130"/>
+                  <line x1="100" y1="80" x2="60" y2="130"/>
+                  <line x1="100" y1="80" x2="150" y2="50"/>
+                  <line x1="100" y1="80" x2="160" y2="120"/>
+                  <line x1="150" y1="50" x2="220" y2="60"/>
+                  <line x1="160" y1="120" x2="220" y2="60"/>
+                  <line x1="160" y1="120" x2="240" y2="140"/>
+                  <line x1="60" y1="130" x2="120" y2="160"/>
+                </g>
+                <g stroke="#f87171" stroke-width="1.8" fill="none">
+                  <line x1="220" y1="60" x2="270" y2="40"/>
+                  <line x1="220" y1="60" x2="280" y2="95"/>
+                  <line x1="270" y1="40" x2="280" y2="95"/>
+                  <line x1="270" y1="40" x2="240" y2="140"/>
+                </g>
+                <g fill="#141821" stroke="#6b7280" stroke-width="1.2">
+                  <circle cx="40" cy="50" r="6"/>
+                  <circle cx="100" cy="80" r="6"/>
+                  <circle cx="60" cy="130" r="6"/>
+                  <circle cx="150" cy="50" r="6"/>
+                  <circle cx="160" cy="120" r="6"/>
+                  <circle cx="120" cy="160" r="6"/>
+                  <circle cx="240" cy="140" r="6"/>
+                </g>
+                <g fill="#f87171" filter="drop-shadow(0 0 6px #f87171)">
+                  <circle cx="220" cy="60" r="7"/>
+                  <circle cx="270" cy="40" r="7"/>
+                  <circle cx="280" cy="95" r="7"/>
+                </g>
+                <text x="20" y="170" font-family="JetBrains Mono, monospace" font-size="9" fill="#6ee7b7">600K+ records</text>
+                <text x="220" y="170" font-family="JetBrains Mono, monospace" font-size="9" fill="#f87171">fraud ring</text>
+              </svg>
+            </div>
             <header>
               <h3>FraudNet — Graph-Based Fraud Detection</h3>
               <p class="project-blurb">Detecting financial fraud on transaction graphs with GNN + ML ensembles.</p>
@@ -279,19 +484,40 @@
         </div>
         <ul class="contact-list reveal">
           <li>
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+              </svg>
+            </span>
             <span class="contact-label">Email</span>
             <a href="mailto:krutikargadge29@gmail.com">krutikargadge29@gmail.com</a>
           </li>
           <li>
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
             <span class="contact-label">Phone</span>
             <a href="tel:+918010176616">+91 80101 76616</a>
           </li>
           <li>
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+              </svg>
+            </span>
             <span class="contact-label">LinkedIn</span>
             <!-- TODO: replace # with actual LinkedIn profile URL -->
             <a href="#" target="_blank" rel="noopener">linkedin.com/in/krutika-gadge</a>
           </li>
           <li>
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.58v-2.17c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3z"/>
+              </svg>
+            </span>
             <span class="contact-label">GitHub</span>
             <!-- TODO: replace # with actual GitHub profile URL -->
             <a href="#" target="_blank" rel="noopener">github.com/krutika-gadge</a>
@@ -301,6 +527,63 @@
     </section>
   </main>
 
+  <button id="chatToggle" class="chat-fab" type="button" aria-label="Ask my resume — open AI chat" aria-expanded="false" aria-controls="chatPanel">
+    <span class="chat-fab-icon" aria-hidden="true">
+      <svg class="chat-fab-open" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <svg class="chat-fab-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </span>
+    <span class="chat-fab-label">Ask my resume</span>
+  </button>
+
+  <aside id="chatPanel" class="chat-panel" hidden aria-label="Ask my resume — AI assistant">
+    <header class="chat-header">
+      <div class="chat-avatar" aria-hidden="true">KG</div>
+      <div class="chat-headline">
+        <strong>Ask my resume</strong>
+        <span class="chat-status"><span class="chat-dot"></span> trained on Krutika's resume</span>
+      </div>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </header>
+    <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-atomic="false"></div>
+    <div class="chat-suggestions" id="chatSuggestions" aria-label="Suggested questions"></div>
+    <form class="chat-input" id="chatForm" autocomplete="off">
+      <input type="text" id="chatInput" placeholder="Ask about projects, skills, experience…" aria-label="Type your question" />
+      <button type="submit" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+        </svg>
+      </button>
+    </form>
+  </aside>
+
+  <div class="cmdk" id="cmdk" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmdk-backdrop" data-cmdk-close></div>
+    <div class="cmdk-panel">
+      <div class="cmdk-search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="cmdkInput" type="text" placeholder="Search sections, actions, contact…" autocomplete="off" spellcheck="false" aria-label="Search commands" />
+        <kbd>esc</kbd>
+      </div>
+      <ul class="cmdk-list" id="cmdkList" role="listbox" aria-label="Available commands"></ul>
+      <div class="cmdk-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="container footer-row">
       <p>© <span id="year"></span> Krutika Gadge.</p>
@@ -308,6 +591,6 @@
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>
