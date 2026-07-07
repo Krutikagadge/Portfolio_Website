@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -70,9 +70,10 @@
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#architecture">Architecture</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#architecture">Architecture</a></li>
           <li><a href="#education">Education</a></li>
+          <li><a href="#publications">Publications</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -258,17 +259,6 @@
       </div>
     </section>
 
-    <section class="section" id="architecture">
-      <div class="container">
-        <p class="section-eyebrow reveal">Architecture</p>
-        <h2 class="section-title reveal">Inside a multi-agent system.</h2>
-        <p class="section-lede reveal">A live look at the Zenith Bank agent mesh — a router-orchestrated network of specialist agents handling enterprise HR workflows. Hover (or tap) any agent to inspect what it does.</p>
-        <div class="agent-network reveal" id="agentNetwork" role="figure" aria-label="Multi-agent network diagram with a central router and eight specialist agents">
-          <!-- SVG injected by JS -->
-        </div>
-      </div>
-    </section>
-
     <section class="section section-alt" id="projects">
       <div class="container">
         <p class="section-eyebrow reveal">Projects</p>
@@ -436,18 +426,57 @@
       </div>
     </section>
 
-    <section class="section" id="education">
+    <section class="section" id="architecture">
       <div class="container">
-        <p class="section-eyebrow reveal">Education</p>
-        <h2 class="section-title reveal">Academic background.</h2>
+        <p class="section-eyebrow reveal">Architecture</p>
+        <h2 class="section-title reveal">Inside a multi-agent system.</h2>
+        <p class="section-lede reveal">A live look at the Zenith Bank agent mesh — a router-orchestrated network of specialist agents handling enterprise HR workflows. Hover (or tap) any agent to inspect what it does.</p>
+        <div class="agent-network reveal" id="agentNetwork" role="figure" aria-label="Multi-agent network diagram with a central router and eight specialist agents">
+          <!-- SVG injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="education">
+      <div class="container">
+        <div class="section-heading-centered reveal">
+          <h2 class="section-title-underline">Education</h2>
+        </div>
         <article class="edu-card reveal">
-          <header>
+          <div class="edu-logo" aria-hidden="true">
+            <img src="assets/symbilogo.png" alt="" loading="lazy" />
+          </div>
+          <div class="edu-body">
             <h3>Symbiosis Institute of Technology, Nagpur</h3>
-            <p class="muted"><time>2022 – 2026</time> · Nagpur, Maharashtra</p>
-          </header>
-          <p>Bachelor of Technology (B.Tech) in Computer Science and Engineering</p>
-          <p class="cgpa">CGPA <strong>8.50</strong> / 10</p>
+            <p class="edu-meta"><time>2022 – 2026</time> · Nagpur, Maharashtra</p>
+            <p class="edu-line">Bachelor of Technology (B.Tech) in Computer Science and Engineering</p>
+            <p class="edu-line">Specialization in Artificial Intelligence &amp; Machine Learning</p>
+            <p class="edu-line edu-gpa">CGPA 8.50 / 10</p>
+          </div>
         </article>
+      </div>
+    </section>
+
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="section-heading-centered reveal">
+          <h2 class="section-title-underline">Publications &amp; Patents</h2>
+        </div>
+        <div class="pub-grid">
+          <article class="pub-card reveal">
+            <p class="pub-type">Journal Publication</p>
+            <h3 class="pub-title">Quantum Computing Threats: Study the Potential Threats that Quantum Computing poses to Blockchain Security</h3>
+            <p class="pub-authors"><strong>Krutika Gadge</strong> et al.</p>
+            <p class="pub-venue">International Journal of Intelligent Systems and Applications in Engineering (IJISAE) · Jan 7, 2024</p>
+          </article>
+
+          <article class="pub-card reveal">
+            <p class="pub-type">Patent</p>
+            <h3 class="pub-title">System and Method for Detecting Financial Fraud Using Heterogeneous Graph-Based Temporal Intelligence</h3>
+            <p class="pub-authors"><strong>Krutika Gadge</strong> et al. (co-inventors)</p>
+            <p class="pub-venue">Patent No. 202521126632 · Issued Jan 2, 2026</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -509,7 +538,6 @@
               </svg>
             </span>
             <span class="contact-label">LinkedIn</span>
-            <!-- TODO: replace # with actual LinkedIn profile URL -->
             <a href="https://www.linkedin.com/in/krutika-gadge-3034bb272/" target="_blank" rel="noopener">linkedin.com/in/krutika-gadge</a>
           </li>
           <li>
@@ -519,7 +547,6 @@
               </svg>
             </span>
             <span class="contact-label">GitHub</span>
-            <!-- TODO: replace # with actual GitHub profile URL -->
             <a href="https://github.com/Krutikagadge" target="_blank" rel="noopener">github.com/krutika-gadge</a>
           </li>
         </ul>
@@ -591,6 +618,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
 </body>
 </html>

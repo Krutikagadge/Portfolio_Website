@@ -611,8 +611,13 @@
       },
       {
         keys: ['education', 'college', 'university', 'degree', 'btech', 'b.tech', 'cgpa', 'symbiosis'],
-        reply: "B.Tech in Computer Science & Engineering at Symbiosis Institute of Technology, Nagpur (2022 – 2026). Current CGPA: 8.34 / 10.",
+        reply: "B.Tech in Computer Science & Engineering at Symbiosis Institute of Technology, Nagpur (2022 – 2026). Current CGPA: 8.50 / 10.",
         cite: 'Resume · Education'
+      },
+      {
+        keys: ['publication', 'patent', 'research', 'paper', 'invention', 'quantum', 'ijisae'],
+        reply: "I co-authored a research paper, \"Quantum Computing Threats,\" published in IJISAE (Jan 2024), examining risks quantum computing poses to blockchain security. I also co-invented a patent (No. 202521126632, issued Jan 2026) on a graph-based system for detecting financial fraud using heterogeneous, temporally-aware transaction networks.",
+        cite: 'Publications & Patents'
       },
       {
         keys: ['flipkart', 'grid', 'achievement', 'award', 'hackathon', 'competition'],
@@ -636,13 +641,13 @@
       }
     ];
 
-    const fallback = "Hmm, I don't have a confident answer for that — try one of the suggested questions below, or ask about a specific project (Zenith Bank, Biofarma, FraudNet), her skills, education, or how to get in touch.";
+    const fallback = "Hmm, I don't have a confident answer for that — try one of the suggested questions below, or ask about a specific project (Zenith Bank, Biofarma, FraudNet), her skills, education, publications, or how to get in touch.";
 
     const suggestionsInitial = [
       'Tell me about her multi-agent work',
       'What did she build at Click2Cloud?',
       'Show me her best project',
-      'What is her experience with RAG?'
+      'Does she have any publications or patents?'
     ];
 
     const classify = (text) => {
@@ -731,7 +736,7 @@
         showTyping();
         setTimeout(() => {
           hideTyping();
-          addMessage('bot', "Hi! I'm a small chatbot trained on Krutika's resume. Ask me about her projects, skills, experience, or just say hi.");
+          addMessage('bot', "Hi! I'm a small chatbot trained on Krutika's resume. Ask me about her projects, skills, experience, publications, or just say hi.");
           renderSuggestions(suggestionsInitial);
         }, 700);
       }
@@ -783,9 +788,10 @@
       { title: 'Go to About',           hint: 'Top of about section', icon: icons.nav, run: () => location.hash = '#about' },
       { title: 'Go to Skills',          hint: 'Skill toolkit',        icon: icons.nav, run: () => location.hash = '#skills' },
       { title: 'Go to Experience',      hint: 'Click2Cloud timeline', icon: icons.nav, run: () => location.hash = '#experience' },
-      { title: 'Go to Architecture',    hint: 'Multi-agent diagram',  icon: icons.nav, run: () => location.hash = '#architecture' },
       { title: 'Go to Projects',        hint: 'Selected work',        icon: icons.nav, run: () => location.hash = '#projects' },
+      { title: 'Go to Architecture',    hint: 'Multi-agent diagram',  icon: icons.nav, run: () => location.hash = '#architecture' },
       { title: 'Go to Education',       hint: 'B.Tech CSE',           icon: icons.nav, run: () => location.hash = '#education' },
+      { title: 'Go to Publications',    hint: 'Research & patents',   icon: icons.nav, run: () => location.hash = '#publications' },
       { title: 'Go to Achievements',    hint: 'Awards & leadership',  icon: icons.nav, run: () => location.hash = '#achievements' },
       { title: 'Go to Contact',         hint: 'Get in touch',         icon: icons.nav, run: () => location.hash = '#contact' },
       { title: 'Download resume',       hint: 'PDF (latest)',         icon: icons.download, run: () => {
@@ -797,8 +803,8 @@
       { title: 'Copy email',            hint: 'krutikargadge29@gmail.com', icon: icons.copy, run: async () => {
           try { await navigator.clipboard.writeText('krutikargadge29@gmail.com'); } catch (e) { /* ignore */ }
       } },
-      { title: 'Open LinkedIn',         hint: 'New tab',              icon: icons.external, run: () => window.open('#', '_blank', 'noopener') },
-      { title: 'Open GitHub',           hint: 'New tab',              icon: icons.external, run: () => window.open('#', '_blank', 'noopener') },
+      { title: 'Open LinkedIn',         hint: 'New tab',              icon: icons.external, run: () => window.open('https://www.linkedin.com/in/krutika-gadge-3034bb272/', '_blank', 'noopener') },
+      { title: 'Open GitHub',           hint: 'New tab',              icon: icons.external, run: () => window.open('https://github.com/Krutikagadge', '_blank', 'noopener') },
       { title: 'Toggle theme',          hint: 'Light / dark',         icon: icons.theme, run: () => themeToggle && themeToggle.click() },
       { title: 'Ask my resume',         hint: 'Open AI chat',         icon: icons.chat, run: () => {
           const chatBtn = document.getElementById('chatToggle');
